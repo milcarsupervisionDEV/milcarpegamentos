@@ -1,0 +1,26 @@
+---
+import milcarcitoPresenting from '../../assets/images/mascota/milcarcito-1.png';
+import milcarcitoPointing from '../../assets/images/mascota/milcarcito-2.png';
+import AssetImage from './AssetImage.astro';
+
+/**
+ * Mascota oficial de Milcar Creativa ("Milcarcito").
+ * - `pointing`: señalando hacia arriba (ideal para "Desde 2021").
+ * - `presenting`: presentando hacia la izquierda (ideal para tamaños/presentaciones).
+ */
+interface Props {
+	variant?: 'pointing' | 'presenting';
+	loading?: 'eager' | 'lazy';
+	class?: string;
+}
+
+const { variant = 'pointing', loading = 'lazy', class: className = '' } = Astro.props;
+const mascotSrc = variant === 'presenting' ? milcarcitoPresenting : milcarcitoPointing;
+---
+
+<AssetImage
+	src={mascotSrc}
+	alt="Mascota de Milcar Creativa"
+	loading={loading}
+	class:list={['h-auto w-full object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.12)]', className]}
+/>

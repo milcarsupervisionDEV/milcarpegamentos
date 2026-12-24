@@ -1,0 +1,27 @@
+---
+import type { GlueProduct } from '../../types/content';
+import AssetImage from './AssetImage.astro';
+import BottlePlaceholder from './BottlePlaceholder.astro';
+
+/** Renderiza la foto optimizada del producto si existe en `products.ts` o su placeholder SVG. */
+interface Props {
+	product: GlueProduct;
+	decorative?: boolean;
+}
+
+const { product, decorative = false } = Astro.props;
+---
+
+{
+	product.imageSrc ? (
+		<AssetImage
+			src={product.imageSrc}
+			alt={decorative ? '' : product.alt}
+			ariaHidden={decorative ? 'true' : undefined}
+			loading="lazy"
+			class="h-auto w-full object-contain"
+		/>
+	) : (
+		<BottlePlaceholder shape={product.shape} decorative={decorative} />
+	)
+}

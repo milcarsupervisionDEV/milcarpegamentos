@@ -1,0 +1,105 @@
+---
+import type { GlueTypesContent } from '../../types/content';
+import ArrowIcon from '../ui/ArrowIcon.astro';
+import AssetImage from '../ui/AssetImage.astro';
+import GlueIdealForBlock from '../ui/GlueIdealForBlock.astro';
+import GlueSizesBlock from '../ui/GlueSizesBlock.astro';
+import GlueTypeCard from '../ui/GlueTypeCard.astro';
+
+interface Props {
+	content: GlueTypesContent;
+}
+
+const { content } = Astro.props;
+---
+
+<section
+	aria-label="Catálogo de pegamentos"
+	aria-roledescription="carrusel"
+	data-catalog-carousel
+	class="relative flex-1 bg-white pt-14 sm:pt-16 xl:pt-16"
+>
+	<!-- Flechas fijas centradas verticalmente a la mitad de la pantalla en todas las vistas -->
+	<button
+		type="button"
+		data-catalog-prev
+		aria-label="Pegamento anterior"
+		class="fixed left-1.5 top-1/2 z-40 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white shadow-[0_4px_12px_rgba(0,0,0,0.22)] ring-2 ring-white transition hover:scale-105 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:left-3 sm:h-11 sm:w-11 xl:left-[max(1rem,calc(50%-39.5rem))] xl:h-12 xl:w-12"
+	>
+		<ArrowIcon direction="prev" />
+	</button>
+
+	<button
+		type="button"
+		data-catalog-next
+		aria-label="Siguiente pegamento"
+		class="fixed right-1.5 top-1/2 z-40 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white shadow-[0_4px_12px_rgba(0,0,0,0.22)] ring-2 ring-white transition hover:scale-105 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:right-3 sm:h-11 sm:w-11 xl:right-[max(1rem,calc(50%-39.5rem))] xl:h-12 xl:w-12"
+	>
+		<ArrowIcon direction="next" />
+	</button>
+
+	<!-- Slides completos: muestra solo un pegamento a la vez, compacto en vertical -->
+	<div class="relative">
+		{
+			content.items.map((item, index) => (
+				<div
+					data-catalog-slide
+					data-slide-id={item.id}
+					data-active={index === 0 ? 'true' : 'false'}
+					hidden={index !== 0}
+					aria-hidden={index === 0 ? undefined : 'true'}
+					class="catalog-slide relative w-full pt-4 sm:pt-6"
+				>
+					{item.sectionBackgroundSrc && (
+						<div class="pointer-events-none absolute inset-0 overflow-hidden bg-white" aria-hidden="true">
+							<AssetImage
+								src={item.sectionBackgroundSrc}
+								alt=""
+								ariaHidden="true"
+								loading={index === 0 ? 'eager' : 'lazy'}
+								class="h-full w-full object-cover object-center"
+							/>
+						</div>
+					)}
+
+					<div class="relative z-10 mx-auto max-w-6xl space-y-4 px-4 sm:space-y-6 sm:px-8 lg:px-10">
+						<GlueTypeCard item={item} whatIsHeading={content.whatIsHeading} />
+
+						{item.sizes && (
+							<GlueSizesBlock sizes={item.sizes} placeholderShape={item.placeholderShape} />
+						)}
+					</div>
+
+					{item.idealFor && (
+						<div class="relative z-10 mt-6 sm:mt-8">
+							<GlueIdealForBlock idealFor={item.idealFor} />
+						</div>
+					)}
+				</div>
+			))
+		}
+	</div>
+</section>
+
+<script>
+	import '../../scripts/catalog-carousel';
+</script>
+
+<style>
+	@media (prefers-reduced-motion: no-preference) {
+		.catalog-slide[data-active='true'] {
+			animation: catalog-fade-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+		}
+
+		@keyframes catalog-fade-in {
+			from {
+				opacity: 0;
+				transform: translateY(10px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+	}
+</style>

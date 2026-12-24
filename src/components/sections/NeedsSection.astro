@@ -1,0 +1,66 @@
+---
+import arrowGreenStriped from '../../assets/images/flechas/5.png';
+import fondoPapel from '../../assets/images/fondos/FONDO-PAPEL.png';
+import type { NeedsContent } from '../../types/content';
+import AssetImage from '../ui/AssetImage.astro';
+import GlueCard from '../ui/GlueCard.astro';
+import SectionTitle from '../ui/SectionTitle.astro';
+
+interface Props {
+	content: NeedsContent;
+}
+
+const { content } = Astro.props;
+---
+
+<section aria-labelledby="needs-heading" class="bg-transparent pb-12 pt-8 sm:pb-20 sm:pt-12">
+	<div class="mx-auto max-w-5xl px-5 sm:px-8 lg:px-10">
+		<div
+			class="relative border-2 border-brand-deep bg-white px-4 pb-7 pt-7 shadow-[-8px_8px_0_0_var(--color-brand-green)] sm:px-8 sm:pb-12 sm:pt-10 sm:shadow-[-14px_14px_0_0_var(--color-brand-green)] lg:px-12"
+		>
+			<!-- Fondo de papel -->
+			<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+				<AssetImage
+					src={fondoPapel}
+					alt=""
+					ariaHidden="true"
+					loading="lazy"
+					class="h-full w-full object-cover"
+				/>
+			</div>
+
+			<!-- Título montado sobre el borde superior -->
+			<div class="relative z-10 -mt-11 mb-4 flex justify-center sm:-mt-16 sm:mb-8 lg:-mt-20">
+				<SectionTitle id="needs-heading" size="xl" class="max-w-2xl leading-[0.95]">
+					{content.title}
+				</SectionTitle>
+			</div>
+
+			<!-- Flecha verde decorativa (5.png rotada hacia abajo) apuntando a Silicona Líquida -->
+			<AssetImage
+				src={arrowGreenStriped}
+				alt=""
+				ariaHidden="true"
+				loading="lazy"
+				class="pointer-events-none absolute right-10 top-10 z-10 hidden h-20 w-auto -rotate-45 object-contain sm:block lg:right-14 lg:top-12 lg:h-24"
+			/>
+
+			<!-- Grilla de los 3 pegamentos: 2 columnas compactas en móvil, 3 en desktop -->
+			<div class="relative z-10 grid grid-cols-2 items-end gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+				{
+					content.products.map((product, index) => (
+						<div
+							class:list={[
+								index === content.products.length - 1 && content.products.length % 2 === 1
+									? 'col-span-2 flex justify-center sm:col-span-1'
+									: '',
+							]}
+						>
+							<GlueCard product={product} ctaLabel={content.ctaLabel} />
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>

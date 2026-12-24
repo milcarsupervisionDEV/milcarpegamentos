@@ -1,0 +1,84 @@
+---
+import type { GlueProduct } from '../../types/content';
+import AssetImage from './AssetImage.astro';
+import BottleVisual from './BottleVisual.astro';
+import SquareButton from './SquareButton.astro';
+
+interface Props {
+	product: GlueProduct;
+	ctaLabel: string;
+}
+
+const { product, ctaLabel } = Astro.props;
+---
+
+<article class="relative flex flex-col items-center p-1 sm:p-2">
+	<!-- El grupo hover está únicamente sobre el envase, no sobre el contenedor padre -->
+	<div class="group relative w-36 sm:w-48 lg:w-56">
+		<!-- Foto del envase: en hover se atenúa dejando protagonista el contorno naranja -->
+		<div class="transition-opacity duration-300 sm:group-hover:opacity-25 sm:group-focus-within:opacity-25">
+			<BottleVisual product={product} />
+		</div>
+
+		<!-- Contorno naranja oficial (`BORDE-*.png`) con mix-blend-multiply para no tapar el envase -->
+		{
+			product.borderSrc ? (
+				<AssetImage
+					src={product.borderSrc}
+					alt=""
+					ariaHidden="true"
+					loading="lazy"
+					class="pointer-events-none absolute inset-0 z-10 h-full w-full object-contain mix-blend-multiply"
+				/>
+			) : (
+				<div class="bottle-outline pointer-events-none absolute inset-0 z-10 select-none opacity-40" aria-hidden="true">
+					<BottleVisual product={product} decorative />
+				</div>
+			)
+		}
+
+		<!-- Hover desktop: logo de la línea + botón cuadrado VER MÁS dentro de la silueta -->
+		<div
+			class="pointer-events-none absolute inset-x-3 top-[58%] z-20 hidden -translate-y-1/2 flex-col items-center gap-2 opacity-0 transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:flex"
+		>
+			{
+				product.logoSrc ? (
+					<AssetImage
+						src={product.logoSrc}
+						alt=""
+						ariaHidden="true"
+						loading="lazy"
+						class="w-full max-w-[140px] object-contain drop-shadow-[0_0_4px_#ffffff] lg:max-w-[165px]"
+					/>
+				) : (
+					<h3 class="font-display text-sm font-black uppercase leading-tight text-heading">
+						{product.name}
+					</h3>
+				)
+			}
+			<SquareButton href={product.href} size="sm" class="px-4">
+				{ctaLabel}
+			</SquareButton>
+		</div>
+	</div>
+
+	<!-- Móvil: muestra nombre y botón cuadrado debajo sin depender de hover -->
+	<div class="mt-2 flex flex-col items-center gap-1.5 text-center sm:hidden">
+		<h3 class="font-display text-sm font-black uppercase tracking-wide text-heading">
+			{product.name}
+		</h3>
+		<SquareButton href={product.href} size="sm">
+			{ctaLabel}
+		</SquareButton>
+	</div>
+</article>
+
+<style>
+	.bottle-outline {
+		filter:
+			drop-shadow(2px 0 0 var(--color-brand))
+			drop-shadow(-2px 0 0 var(--color-brand))
+			drop-shadow(0 2px 0 var(--color-brand))
+			drop-shadow(0 -2px 0 var(--color-brand));
+	}
+</style>

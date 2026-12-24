@@ -1,0 +1,21 @@
+---
+import milcarLogoGrande from '../../assets/images/logos/milcar-logo-grande.png';
+import AssetImage from './AssetImage.astro';
+
+/**
+ * Logotipo oficial de Milcar (PNG optimizado a WebP en build).
+ * Se muestra sobre el fondo verde de la sección institucional.
+ */
+interface Props {
+	class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<AssetImage
+	src={milcarLogoGrande}
+	alt="Milcar"
+	loading="lazy"
+	class:list={['h-auto w-full object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.18)]', className]}
+/>

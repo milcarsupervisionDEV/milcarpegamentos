@@ -1,0 +1,24 @@
+---
+import arrowCircleLeft from '../../assets/images/flechas/4.png';
+import AssetImage from './AssetImage.astro';
+
+/** Flecha circular verde reutilizable para carruseles (`prev` normal, `next` rotada 180°). */
+interface Props {
+	direction: 'prev' | 'next';
+	class?: string;
+}
+
+const { direction, class: className = 'h-full w-full' } = Astro.props;
+---
+
+<AssetImage
+	src={arrowCircleLeft}
+	alt=""
+	ariaHidden="true"
+	loading="eager"
+	class:list={[
+		'h-full w-full object-contain',
+		direction === 'next' ? 'rotate-180' : '',
+		className,
+	]}
+/>

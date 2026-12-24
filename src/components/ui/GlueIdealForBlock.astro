@@ -1,0 +1,98 @@
+---
+import fondoPapel from '../../assets/images/fondos/FONDO-PAPEL.png';
+import type { GlueIdealForBlock } from '../../types/content';
+import AssetImage from './AssetImage.astro';
+import SectionTitle from './SectionTitle.astro';
+
+/** Bloque de superficies recomendadas ("IDEAL PARA...") con foto de aplicación a lo ancho completo. */
+interface Props {
+	idealFor: GlueIdealForBlock;
+}
+
+const { idealFor } = Astro.props;
+---
+
+<div class="relative w-full border-b-4 border-t-2 border-b-brand-green border-t-brand-deep bg-white">
+	<!-- Fondo de papel en todo el ancho -->
+	<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+		<AssetImage
+			src={fondoPapel}
+			alt=""
+			ariaHidden="true"
+			loading="lazy"
+			class="h-full w-full object-cover"
+		/>
+	</div>
+
+	<!-- Título IDEAL PARA montado sobre la línea naranja + líneas debajo -->
+	<div class="relative z-20 mx-auto max-w-6xl px-4 pt-2 sm:px-8 lg:px-10">
+		<div class="-mt-6 flex flex-col items-center text-center sm:-mt-8 lg:absolute lg:left-10 lg:top-0 lg:-mt-8">
+			<SectionTitle size="xl" class="leading-none">
+				{idealFor.heading}
+			</SectionTitle>
+			<div class="mt-1 space-y-0.5">
+				{
+					idealFor.lines.map((line) => (
+						<p class="font-display text-sm font-black uppercase leading-tight tracking-tight text-heading [text-shadow:-2px_-2px_0_#fff,2px_-2px_0_#fff,-2px_2px_0_#fff,2px_2px_0_#fff] sm:text-xl lg:text-2xl">
+							{line}
+						</p>
+					))
+				}
+			</div>
+		</div>
+	</div>
+
+	<!-- Imagen de manos aplicando pegamento a lo ancho completo (100% viewport) para evitar cortes laterales -->
+	<div class="relative z-10 mt-2 w-full lg:mt-0">
+		{
+			idealFor.imageSrc ? (
+				<AssetImage
+					src={idealFor.imageSrc}
+					alt={idealFor.alt}
+					loading="lazy"
+					class="block h-auto w-full object-contain lg:-mt-12 xl:-mt-16"
+				/>
+			) : (
+				<div class="mx-auto flex max-w-6xl justify-center px-4 sm:px-8 lg:justify-end lg:px-10">
+					<svg
+						class="h-36 w-full max-w-md sm:h-56"
+						viewBox="0 0 420 220"
+						fill="none"
+						role="img"
+						aria-label={idealFor.alt}
+					>
+						<polygon points="80,210 250,155 310,210" fill="#0F9D9A" opacity="0.9" />
+						<polygon points="110,210 190,145 255,210" fill="#FFD23F" />
+						<path
+							d="M210 155l86-66c12-9 28-6 36 6 9 12 6 28-6 37l-86 65-30-42Z"
+							fill="#F3F4F6"
+							stroke="#D1D5DB"
+							stroke-width="2"
+						/>
+						<path d="M196 174l16-20 14 18-24 12-6-10Z" fill="#FE3B1F" />
+						<rect
+							x="232"
+							y="112"
+							width="64"
+							height="44"
+							rx="6"
+							transform="rotate(-37 232 112)"
+							fill="#D91E28"
+						/>
+						<text
+							x="248"
+							y="138"
+							transform="rotate(-37 248 138)"
+							font-family="var(--font-display)"
+							font-size="11"
+							font-weight="900"
+							fill="#FFFFFF"
+						>
+							PEGACOLA
+						</text>
+					</svg>
+				</div>
+			)
+		}
+	</div>
+</div>
